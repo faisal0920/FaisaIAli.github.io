@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. HAMBURGER MENU TOGGLE
+  // HAMBURGER MENU TOGGLE
   const hamburger = document.getElementById("hamburger");
   const navLinks = document.querySelector("nav ul");
   const links = document.querySelectorAll("nav ul a");
@@ -30,7 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // 2. NAVBAR SCROLLED & THEME SWITCHER
+  // NAVBAR SCROLLED & THEME SWITCHER
   const navContainer = document.querySelector(".nav-container");
   const navbarA = document.querySelectorAll("nav ul li a");
   const sections = document.querySelectorAll("section");
@@ -50,7 +50,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // 3. INTERSECTION OBSERVER
+  // INTERSECTION OBSERVER
   const observerOptions = {
     root: null,
     rootMargin: "-5% 0px -90% 0px",
@@ -95,7 +95,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
-// 4. TOGGLE PORTFOLIO
+// TOGGLE PORTFOLIO
 const toggleBtn = document.getElementById("toggle-portfolio");
 const portfolioMore = document.getElementById("portfolio-more");
 
@@ -108,14 +108,12 @@ if (toggleBtn && portfolioMore) {
       ? "Tampilkan Lebih Sedikit"
       : "Tampilkan Lebih Banyak";
 
-    // Saat ditutup, kembali ke awal section portfolio
     if (!isOpen) {
       document.getElementById("work").scrollIntoView({ behavior: "smooth" });
     }
   });
 }
 
-// 5. LIGHTBOX (hanya untuk .lightbox-group)
 const lightbox = document.getElementById("lightbox");
 const lbImg = document.getElementById("lightbox-img");
 const lbCaption = document.getElementById("lightbox-caption");
@@ -130,7 +128,6 @@ if (lightbox) {
   let currentIndex = 0;
   let lastFocused = null;
 
-  // Susun slide dari daftar kartu yang diberikan
   const buildSlides = (cards) => {
     const list = [];
     cards.forEach((card) => {
@@ -173,8 +170,6 @@ if (lightbox) {
   };
 
   const openLightbox = (group, card) => {
-    // Kartu dengan data-images = album sendiri (hanya gambar kartu itu)
-    // Kartu tanpa data-images = galeri bersama satu grup
     const cards = card.dataset.images
       ? [card]
       : group.querySelectorAll(".portfolio-card");
@@ -196,7 +191,6 @@ if (lightbox) {
     if (lastFocused) lastFocused.focus();
   };
 
-  // Hanya gambar di dalam .lightbox-group yang membuka lightbox
   document.addEventListener("click", (e) => {
     const img = e.target.closest(".lightbox-group .portfolio-card img");
     if (!img) return;

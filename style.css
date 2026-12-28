@@ -3,7 +3,7 @@ html {
 }
 
 :root {
-  --primary: #131224;
+  --primary: #00101f;
   --secondary: #c8da2d;
   --third: #f9f9f9;
 }
@@ -487,7 +487,11 @@ nav ul li a.scrolled:hover::after {
 }
 
 .portfolio-more-inner .portfolio-grid {
-  gap: clamp(30px, 6vw, 100px);
+  gap: clamp(30px, 6vw, 30px);
+}
+
+.portfolio-more-inner > .portfolio-grid:first-child {
+  padding-top: 10px;
 }
 
 /* Tombol sebagai <button> */
